@@ -1,0 +1,18 @@
+# Terraform
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+crash.*.log
+.terraform.lock.hcl
+
+# Terraform variable files (keep example files)
+*.tfvars
+!*.tfvars.example
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

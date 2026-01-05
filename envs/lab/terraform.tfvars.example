@@ -1,0 +1,5 @@
+aws_region = "us-east-1"
+name       = "secure-multi-vpc"
+
+enable_flow_logs = true
+flow_logs_retention_days = 3
