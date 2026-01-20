@@ -15,9 +15,18 @@ resource "aws_ec2_transit_gateway_route_table_association" "assoc" {
   transit_gateway_route_table_id = var.associate_rt_id
 }
 
+locals {
+  # Use static keys so Terraform can plan even if IDs are unknown until apply
+  propagate_map = {
+    for idx, rt_id in var.propagate_to_rt_ids :
+    tostring(idx) => rt_id
+  }
+}
+
 resource "aws_ec2_transit_gateway_route_table_propagation" "prop" {
-  for_each = toset(var.propagate_to_rt_ids)
+  for_each = local.propagate_map
 
   transit_gateway_attachment_id  = aws_ec2_transit_gateway_vpc_attachment.this.id
   transit_gateway_route_table_id = each.value
 }
+

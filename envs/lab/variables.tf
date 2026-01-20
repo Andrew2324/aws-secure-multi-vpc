@@ -3,6 +3,26 @@ variable "aws_region" {
   default = "us-east-1"
 }
 
+variable "aws_profile" {
+  type    = string
+  default = "portfolio"
+}
+
+variable "project" {
+  type    = string
+  default = "aws-secure-multi-vpc"
+}
+
+variable "environment" {
+  type    = string
+  default = "lab"
+}
+
+variable "owner" {
+  type    = string
+  default = "Andrew"
+}
+
 variable "name" {
   type    = string
   default = "secure-multi-vpc"
@@ -38,3 +58,4 @@ variable "flow_logs_retention_days" {
   type    = number
   default = 3
 }
+
